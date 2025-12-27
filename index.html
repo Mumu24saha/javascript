@@ -1,0 +1,208 @@
+!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>JavaScript Coding Questions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-6">
+
+    <div class="max-w-5xl mx-auto">
+        <h1 class="text-3xl font-bold text-center mb-8 text-indigo-600">
+            JavaScript Coding Interview Questions
+        </h1>
+
+        <div id="questions" class="space-y-4"></div>
+    </div>
+
+    <script>
+        const questions = [{
+                title: "1️⃣ Deep Merge Objects",
+                content: `
+Problem: Deeply merge two objects with nested properties.
+
+Rules:
+• Merge nested objects recursively  
+• Second object overrides values  
+• Do not mutate originals  
+
+Example:
+obj1 = {a:1, b:{x:2,y:3}}
+obj2 = {b:{y:99}, c:4}
+
+Output:
+{a:1, b:{x:2,y:99}, c:4}
+        `
+            },
+            {
+                title: "2️⃣ Custom Promise.all Implementation",
+                content: `
+Implement Promise.all behavior.
+
+Rules:
+• Accepts promises & values  
+• Maintains order  
+• Rejects immediately on failure  
+
+Example Output:
+[1,2,3]
+        `
+            },
+            {
+                title: "3️⃣ Rate Limiter Using Closures",
+                content: `
+Ensure a function executes only once within a given time window.
+
+Use cases:
+• API throttling  
+• Button click prevention  
+• Scroll optimization  
+        `
+            },
+            {
+                title: "4️⃣ Class-Based Cache with Expiry (TTL)",
+                content: `
+Cache system with time-based expiration.
+
+Methods:
+• set(key,value,ttl)  
+• get(key) → returns if not expired  
+        `
+            },
+            {
+                title: "5️⃣ Async Sequential Execution",
+                content: `
+Execute async functions sequentially.
+
+Input:
+runSequential([fn1, fn2, fn3])
+
+Output:
+[res1, res2, res3]
+        `
+            },
+            {
+                title: "6️⃣ Immutable Update of Nested Object",
+                content: `
+Update a deeply nested value without mutating the original object.
+
+Use cases:
+• React state  
+• Redux reducers  
+        `
+            },
+            {
+                title: "7️⃣ Infinite Currying Function",
+                content: `
+Support infinite currying until called with no arguments.
+
+Example:
+sum(1)(2)(3)() → 6
+        `
+            },
+            {
+                title: "8️⃣ Async Retry Mechanism",
+                content: `
+Retry an async function up to N times before rejecting.
+        `
+            },
+            {
+                title: "9️⃣ Custom Event Emitter",
+                content: `
+Implement pub-sub pattern.
+
+Methods:
+• on  
+• emit  
+• off  
+        `
+            },
+            {
+                title: "🔟 Async String Processing Pipeline",
+                content: `
+Async pipeline steps:
+• Trim  
+• Uppercase  
+• Reverse  
+
+Input:
+" hello " → "OLLEH"
+        `
+            },
+            {
+                title: "1️⃣1️⃣ Promise Timeout Wrapper",
+                content: `
+Reject promise if it exceeds a given timeout.
+        `
+            },
+            {
+                title: "1️⃣2️⃣ Async Execution Order",
+                content: `
+Analyze JS event loop execution order.
+
+Expected Output:
+1
+4
+2
+3
+        `
+            },
+            {
+                title: "1️⃣3️⃣ Debounce Function Using Closures",
+                content: `
+Delay execution until after delay since last call.
+
+Common use:
+• Search inputs  
+• Resize events  
+        `
+            },
+            {
+                title: "1️⃣4️⃣ Async Task Queue (Concurrency = 1)",
+                content: `
+Ensure async tasks run one at a time.
+        `
+            },
+            {
+                title: "1️⃣5️⃣ Immutable Array Grouping",
+                content: `
+Group array objects by key without mutating original array.
+        `
+            }
+        ];
+
+        const container = document.getElementById("questions");
+
+        questions.forEach((q, index) => {
+            const card = document.createElement("div");
+            card.className = "bg-white rounded-xl shadow-md";
+
+            card.innerHTML = `
+        <button onclick="toggle(${index})"
+          class="w-full text-left px-6 py-4 font-semibold text-lg text-gray-800 flex justify-between items-center">
+          ${q.title}
+          <span id="icon-${index}">+</span>
+        </button>
+
+        <div id="content-${index}" class="hidden px-6 pb-4 text-gray-600 whitespace-pre-line">
+          ${q.content}
+        </div>
+      `;
+
+            container.appendChild(card);
+        });
+
+        function toggle(index) {
+            const content = document.getElementById(`content-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+
+            content.classList.toggle("hidden");
+            icon.textContent = content.classList.contains("hidden") ? "+" : "−";
+        }
+    </script>
+
+</body>
+
+</html>
